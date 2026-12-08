@@ -23,7 +23,7 @@ jobs:
       PACKAGE_NAME: caddy
     steps:
       - name: Checkout
-        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - name: Install qemu-user-binfmt-hwe for multi-arch build
         run: |
           sudo apt update && sudo apt install -y qemu-user-binfmt-hwe
@@ -39,7 +39,7 @@ jobs:
           podman manifest push new_image docker://$REGISTRY/$REPO:latest
       - name: Delete old images
         if: github.event_name == 'push'
-        uses: dataaxiom/ghcr-cleanup-action@cd0cdb900b5dbf3a6f2cc869f0dbb0b8211f50c4 # v1
+        uses: dataaxiom/ghcr-cleanup-action@ac45a8c04b1eb4b27974ca79a0a74f344c93664b # v1
         with:
           packages: ${{ env.PACKAGE_NAME }}
           keep-n-tagged: 5
